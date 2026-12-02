@@ -10,7 +10,7 @@
     "duty",
     "Canada"
   ],
-  "icon": "book-open",
+  "icon": "package-search",
   "url": "/dutycheck/",
   "source": "https://github.com/jsdyer/dutycheck",
   "hosting": "project",
