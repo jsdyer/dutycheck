@@ -1,40 +1,12 @@
-<!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
+<title>Look up Canadian customs tariff items and duty rates · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to tariff search</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a><nav><a href="#worked">Worked examples</a><a href="#method">Sources</a></nav></header>
+<main id="main"><div class="lead"><p class="eyebrow">CANADIAN CUSTOMS TARIFF</p><h1>{{TITLE}}</h1><p class="intro">Find a tariff code, follow its classification and read the rate published for each treatment.</p>{{COMMITMENTS}}</div>
+<section class="tool" aria-labelledby="lookup"><h2 id="lookup">Look up a tariff line</h2><!-- edition --><form id="search"><div class="filters"><label>Code or description<input type="search" id="q" maxlength="160" value="6401.10.11.00" placeholder="e.g. riding boots or 6401101100"></label><label>Chapter<select id="chapter"><option value="">All chapters</option></select></label><label>Row type<select id="kind"><option value="">All row types</option><option>Tariff item</option><option>Statistical suffix</option><option>Heading</option><option>Statistical grouping</option></select></label></div><button type="submit" id="submit" disabled>Search tariff</button> <button id="reset" class="reset" type="button">Clear search</button></form>
+<p>Search dotted or undotted codes, or words from the classification path. The first search shows a footwear example.</p></section>
+<p id="count" role="status">Loading the tariff lookup…</p><div class="workspace"><section aria-label="Search matches" class="matches"><h2>Matching codes</h2><ul id="results"></ul><button type="button" id="more" hidden>Show more codes</button></section><section class="detail" aria-label="Selected classification"><div id="selected"></div><div id="treatment-controls" hidden><label>Highlight a treatment<select id="treatment"><option value="">All published columns</option></select></label></div><div id="schedule"></div></section></div>
+<section id="worked"><h2>Worked examples</h2><div class="examples"><a href="./footwear-6401101100/"><strong>6401.10.11.00</strong><span>Which row supplies the rate for these riding boots?</span></a><a href="./tariff-treatments/"><strong>0406.10</strong><span>Compare two tariff items with different quota conditions.</span></a></div></section>
+<!-- common-use-links -->
+<section id="method"><h2>Reading the schedule</h2><p>Canada’s tariff workbook separates eight-digit tariff items from ten-digit statistical codes. A blank suffix rate cell points the lookup to the exact eight-digit parent. A blank treatment column on that parent is shown as “No rate listed.” Rates can include percentages, amounts per unit, minimums or references to notes.</p>
+<p>Apply a treatment only after checking classification, qualifying origin, applicable conditions and the import date. A shipping address alone does not establish origin. This lookup displays published schedule entries. Taxes, surtaxes, excise, trade remedies and brokerage are outside its scope.</p><p><a href="https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/menu-eng.html">CBSA tariff editions and workbook</a> · <a href="https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html">CBSA origin guidance</a> · <a href="./data/status.json">Edition and source check</a></p></section><noscript><p>Enable JavaScript for local search. The two worked examples, edition details and source links are available without JavaScript.</p></noscript></main>
+<footer><a href="{{SOURCE_URL}}">Code and source history</a>{{ISSUE_LINK}}</footer></body></html>

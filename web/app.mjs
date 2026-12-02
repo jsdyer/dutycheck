@@ -1,40 +1,96 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import {digits,level,ancestry,rateItem,searchRows} from './model.mjs';
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
+const link=(label,url)=>{const n=el('a',label);n.href=url;return n;};
+let status, rates, selected, selectedMap, found=[], shown=0, run=0, selectionRun=0;
+const files=new Map();
+function get(file) {
+  if (!files.has(file)) {
+    const request=fetch('./data/'+file).then(r=>{if(!r.ok) throw Error('Could not load this part of the tariff.');return r.json();})
+      .catch(e=>{files.delete(file);throw e;});
+    files.set(file,request);
+  }
+  return files.get(file);
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
-  });
+function describe(row) {
+  const path=ancestry(row.code,selectedMap);
+  const article=$('selected'); article.replaceChildren();
+  const tag=el('p',level(row.code));tag.className='eyebrow';
+  article.append(tag,el('h3',row.code),el('p',row.description));
+  if (row.unit) article.append(el('p','Unit in workbook: '+row.unit));
+  if (row.note) article.append(el('p','Workbook note: '+row.note));
+  if (row.subchapter) article.append(el('p',row.subchapter));
+  const list=el('ol','');list.className='path';
+  for (const part of path) {
+    const li=el('li','');li.append(el('b',part.code),' ',el('span',part.description));list.append(li);
+  }
+  article.append(el('h4','Classification path'),list,link('Read the official chapter and its notes ↗',status.chapters[row.code.slice(0,2)].url));
+  const owner=rateItem(row,selectedMap), panel=$('schedule');panel.replaceChildren();
+  $('treatment-controls').hidden=!owner;
+  if (!owner) {
+    panel.append(el('p','This heading has no rate row. Select an eight-digit tariff item or its statistical suffix.'));
+    return;
+  }
+  panel.append(el('h3','Rates from '+owner.code),el('p',owner.code===row.code?'This eight-digit row supplies the duty rates.':'The workbook supplies the rates on the eight-digit parent '+owner.code+'.'));
+  const values=rates[owner.rates];
+  const treatment=$('treatment').value;
+  if (treatment) {
+    const focus=el('p',treatment+' · '+(values[treatment] ?? 'No rate listed'));focus.className='focus-rate';panel.append(focus);
+  }
+  const table=el('table','');const caption=table.createCaption();caption.textContent='Duty rates as published in '+status.edition;
+  const header=table.createTHead().insertRow();for (const title of ['Treatment','Published rate']){const th=el('th',title);th.scope='col';header.append(th);}
+  const body=table.createTBody();
+  for (const key of status.treatments) {
+    const tr=body.insertRow(), label=el('th',key);label.scope='row';tr.append(label);tr.insertCell().textContent=values[key]??'No rate listed';
+  }
+  panel.append(table);
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+async function choose(code) {
+  const token=++selectionRun;selected=null;$('selected').replaceChildren(el('p','Loading classification…'));$('schedule').replaceChildren();$('treatment-controls').hidden=true;
+  try {
+    const rows=await get('chapters/'+code.slice(0,2)+'.json');
+    if(token!==selectionRun) return;
+    selectedMap=new Map(rows.map(row=>[digits(row.code),row]));
+    selected=selectedMap.get(digits(code));if (!selected) throw Error('This code is not in the selected edition.');
+    describe(selected);
+    for(const b of $('results').querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.code===code));
+  } catch(e){if(token===selectionRun)$('selected').replaceChildren(el('p',e.message));}
+}
+function more() {
+  const end=Math.min(found.length,shown+24);
+  for (const row of found.slice(shown,end)) {
+    const li=el('li',''), b=el('button','');b.type='button';b.dataset.code=row.code;b.setAttribute('aria-pressed',String(selected?.code===row.code));
+    b.append(el('strong',row.code),el('span',row.description));b.addEventListener('click',()=>choose(row.code));li.append(b);$('results').append(li);
+  }
+  shown=end;$('more').hidden=end===found.length;
+}
+async function search() {
+  const token=++run;selectionRun++;selected=null;found=[];shown=0;
+  $('results').replaceChildren();$('more').hidden=true;$('selected').replaceChildren();$('schedule').replaceChildren();$('treatment-controls').hidden=true;
+  const query=$('q').value.trim(),chapter=$('chapter').value,kind=$('kind').value;
+  if(!query&&!chapter) { $('count').textContent='Enter a tariff code or description, or choose a chapter.';return; }
+  $('count').textContent='Searching the published edition…';
+  try {
+    const numeric=/^[\d.\s]+$/.test(query)?query.replace(/[.\s]/g,''):'';
+    const ch=chapter || (numeric.length>=2 ? numeric.slice(0,2) : '');
+    const rows=ch ? (status.chapters[ch] ? await get('chapters/'+ch+'.json') : []) :
+      (await get('search.json')).map(([code,description])=>({code,description}));
+    if(token!==run)return;
+    found=searchRows(rows,query,chapter,kind);
+    $('count').textContent=found.length?`${found.length.toLocaleString()} matching ${found.length===1?'row':'rows'}. Select a code to read its classification and rates.`:'No matches. Try a shorter code or remove a filter.';
+    more();if(found.length) await choose(found[0].code);
+  } catch(e){if(token===run)$('count').textContent=e.message;}
+}
+$('search').addEventListener('submit',e=>{e.preventDefault();if(status)search();});
+$('reset').addEventListener('click',()=>{ $('q').value='';$('chapter').value='';$('kind').value='';$('treatment').value='';search();$('q').focus(); });
+$('more').addEventListener('click',more);
+$('treatment').addEventListener('change',()=>{if(selected)describe(selected);});
+try {
+  [status,rates]=await Promise.all([get('status.json'),get('rates.json')]);
+  for(const key of Object.keys(status.chapters).sort()) $('chapter').add(new Option(key+' · '+status.chapters[key].title,key));
+  for(const key of status.treatments) $('treatment').add(new Option(key,key));
+  const params=new URLSearchParams(location.search);
+  $('q').value=params.has('code')?params.get('code').slice(0,160):'6401.10.11.00';$('submit').disabled=false;
+  if(params.has('treatment')) $('treatment').value=params.get('treatment');
+  await search();
+} catch { $('count').textContent='Could not load the lookup. The source links and worked examples below remain available.';}

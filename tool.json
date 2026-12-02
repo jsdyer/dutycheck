@@ -1,16 +1,33 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "dutycheck",
+  "title": "Duty Check",
+  "description": "Search Canadian tariff items and statistical suffixes. Trace the rate to its parent item and compare the published tariff treatment columns.",
+  "category": "explorers",
+  "tags": [
+    "customs",
+    "tariff",
+    "imports",
+    "duty",
+    "Canada"
+  ],
+  "icon": "book-open",
+  "url": "/dutycheck/",
+  "source": "https://github.com/jsdyer/dutycheck",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
-  }
+    "mode": "snapshot",
+    "detail": "CBSA English Customs Tariff workbook, edition T2026-3 effective December 1, 2026. Rates remain conditional on the item and treatment.",
+    "cadence": "Weekly"
+  },
+  "use_cases": [
+    {
+      "path": "footwear-6401101100/",
+      "title": "Trace footwear tariff code 6401.10.11.00"
+    },
+    {
+      "path": "tariff-treatments/",
+      "title": "Compare tariff rates and quota conditions"
+    }
+  ]
 }
