@@ -16,6 +16,8 @@ Eight-digit items carry substantive rate columns. Ten-digit statistical suffixes
 
 ## Expand or customize
 
+The masthead and tab icon use the same local `web/mark.svg` on the search page and guides. Keep it in sync with the dutycheck icon in the CoolCode directory. Edit colours and responsive layout in `web/style.css`, then rebuild and run the browser checks below.
+
 Edit `productHints` in `web/model.mjs` to add everyday alternatives. Each hint has an undotted branch prefix, a display label and matching words. Use `accessoryWords` to restrict accessory hints to queries that actually mention them. Hints supplement literal classification searches and never replace official wording or set a rate. Confirm the suggested branch against the current edition, then add a browser or model check. Link a preset with `?q=computer#lookup` or keep using `?code=6401101100`. Preset links carry the term in the requested URL. Typing and submitting a search stays local.
 
 The reviewed edition, effective date, menu, workbook and official chapter index are configured in `edition/config.json`. The collector verifies the workbook is linked under that edition and date. On a new edition, update that file, check treatment columns in `scripts/collect.py`, reconcile the footwear and cheese example cells with each new official chapter, then refresh and run the tests. A scheduled source check deliberately keeps the named edition; switching editions is a reviewed change. Chapter lists and counts are derived from the actual workbook and official chapter links. Unsupported changes in the source schema or a missing exact parent stop publication. The JSON contains no assessment of duty payable; amounts such as cents per kilogram stay distinct from percentages.
