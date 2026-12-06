@@ -20,3 +20,24 @@ test('dotted and compact codes, descriptions scoped to ancestor branches, chapte
  assert.deepEqual(searchRows(rows,'toys','95','Tariff item'),[rows[7]]);
  assert.deepEqual(searchRows(rows,'...'),[]);
 });
+import {chapterLabel} from '../web/model.mjs';
+test('plain words find relevant official branches and preserve their wording',()=>{
+ const items=[
+  {code:'42.02',description:'Cases'},
+  {code:'8471.30.00',description:'Portable automatic data processing machines'},
+  {code:'8471.60.00.50',description:'Keyboards'},
+  {code:'8528.52.00',description:'Capable of directly connecting'},
+  {code:'8517.13.00',description:'Smartphones'}
+ ];
+ for(const q of ['computer','Computers','laptop','duty on a laptop','HS code for computer'])
+   assert.equal(searchRows(items,q)[0].description,items[1].description);
+ assert.equal(searchRows(items,'laptop').length,1);
+ assert.equal(searchRows(items,'laptop bag')[0].code,'42.02');
+ assert.equal(searchRows(items,'computer keyboard')[0].code,'8471.60.00.50');
+ assert.equal(searchRows(items,'computer monitor')[0].code,'8528.52.00');
+ assert.equal(searchRows(items,'phone')[0].code,'8517.13.00');
+ assert.deepEqual(searchRows(items,'computer','04'),[]);
+ assert.deepEqual(searchRows(items,'laptop','','Heading'),[]);
+ assert.equal(chapterLabel('29','Organic chemicals '.repeat(60)).endsWith('…'),true);
+ assert.equal(chapterLabel('01','Animals'),'01 · Animals');
+});

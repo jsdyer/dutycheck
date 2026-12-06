@@ -3,7 +3,7 @@
 [Look up Canadian tariff items and statistical suffixes](https://coolcode.ca/dutycheck/). Search a code with or without dots, a product description, or words from its classification path. Narrow by chapter or row type and highlight a tariff treatment.
 
 <!-- coolcode:guide -->
-Search the English CBSA Customs Tariff by code or description. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate.
+Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate.
 <!-- /coolcode:guide -->
 
 ## What the lookup covers
@@ -12,9 +12,11 @@ The named T2026-3 edition is effective December 1, 2026. CBSA publishes the Engl
 
 Eight-digit items carry substantive rate columns. Ten-digit statistical suffixes and nine-digit statistical groupings look up the exact first eight digits, preserving leading zeroes. Shorter headings are navigational and have no rate schedule. Blank treatment fields remain “No rate listed”. The full text of specific, compound and quota-conditioned rates is preserved. The chapter’s published notes and wording remain authoritative. A rate search cannot establish classification, qualifying origin, eligibility or total taxes and fees. [CBSA origin guidance](https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html).
 
-[Worked footwear classification](https://coolcode.ca/dutycheck/footwear-6401101100/) · [Fresh cheese and quota-conditioned rates](https://coolcode.ca/dutycheck/tariff-treatments/). Both pages contain usable examples without JavaScript. The lookup reads static files on demand. Queries stay in the tab; the shared visitor counter receives the tool ID.
+[Worked footwear classification](https://coolcode.ca/dutycheck/footwear-6401101100/) · [Fresh cheese and quota-conditioned rates](https://coolcode.ca/dutycheck/tariff-treatments/). Both pages contain usable examples without JavaScript. The lookup reads static files on demand. Typed searches stay in the tab. Preset links include the search in their URL. The shared visitor counter receives the tool ID.
 
 ## Expand or customize
+
+Edit `productHints` in `web/model.mjs` to add everyday alternatives. Each hint has an undotted branch prefix, a display label and matching words. Use `accessoryWords` to restrict accessory hints to queries that actually mention them. Hints supplement literal classification searches and never replace official wording or set a rate. Confirm the suggested branch against the current edition, then add a browser or model check. Link a preset with `?q=computer#lookup` or keep using `?code=6401101100`. Preset links carry the term in the requested URL. Typing and submitting a search stays local.
 
 The reviewed edition, effective date, menu, workbook and official chapter index are configured in `edition/config.json`. The collector verifies the workbook is linked under that edition and date. On a new edition, update that file, check treatment columns in `scripts/collect.py`, reconcile the footwear and cheese example cells with each new official chapter, then refresh and run the tests. A scheduled source check deliberately keeps the named edition; switching editions is a reviewed change. Chapter lists and counts are derived from the actual workbook and official chapter links. Unsupported changes in the source schema or a missing exact parent stop publication. The JSON contains no assessment of duty payable; amounts such as cents per kilogram stay distinct from percentages.
 

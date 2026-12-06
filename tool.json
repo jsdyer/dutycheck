@@ -1,14 +1,18 @@
 {
   "id": "dutycheck",
   "title": "Duty Check",
-  "description": "Search Canadian tariff items and statistical suffixes. Trace the rate to its parent item and compare the published tariff treatment columns.",
+  "description": "Find Canadian tariff entries using product names such as computer or laptop, official wording or a code. Check the classification path and published duty rates.",
   "category": "explorers",
   "tags": [
     "customs",
     "tariff",
     "imports",
     "duty",
-    "Canada"
+    "Canada",
+    "computer",
+    "laptop",
+    "HS code",
+    "customs duty"
   ],
   "icon": "package-search",
   "url": "/dutycheck/",

@@ -1,4 +1,4 @@
-import {digits,level,ancestry,rateItem,searchRows} from './model.mjs';
+import {digits,level,ancestry,rateItem,searchRows,chapterLabel} from './model.mjs?v=2';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const link=(label,url)=>{const n=el('a',label);n.href=url;return n;};
@@ -60,7 +60,9 @@ function more() {
   const end=Math.min(found.length,shown+24);
   for (const row of found.slice(shown,end)) {
     const li=el('li',''), b=el('button','');b.type='button';b.dataset.code=row.code;b.setAttribute('aria-pressed',String(selected?.code===row.code));
-    b.append(el('strong',row.code),el('span',row.description));b.addEventListener('click',()=>choose(row.code));li.append(b);$('results').append(li);
+    b.append(el('strong',row.code));
+    if(row.hint) b.append(el('small','Search guide · '+row.hint));
+    b.append(el('span',row.description));b.addEventListener('click',()=>choose(row.code));li.append(b);$('results').append(li);
   }
   shown=end;$('more').hidden=end===found.length;
 }
@@ -77,20 +79,28 @@ async function search() {
       (await get('search.json')).map(([code,description])=>({code,description}));
     if(token!==run)return;
     found=searchRows(rows,query,chapter,kind);
-    $('count').textContent=found.length?`${found.length.toLocaleString()} matching ${found.length===1?'row':'rows'}. Select a code to read its classification and rates.`:'No matches. Try a shorter code or remove a filter.';
+    $('count').textContent=found.length?`${found.length.toLocaleString()} matching ${found.length===1?'row':'rows'}. Select a code to read its classification and rates.`:'No matches. Try another product name, fewer words, a shorter code or All chapters.';
+    if(found.some(r=>r.hint)) $('count').textContent+=' Search guide labels suggest places to look. Check the official wording, chapter notes and your product specifications before choosing a code.';
     more();if(found.length) await choose(found[0].code);
   } catch(e){if(token===run)$('count').textContent=e.message;}
 }
 $('search').addEventListener('submit',e=>{e.preventDefault();if(status)search();});
-$('reset').addEventListener('click',()=>{ $('q').value='';$('chapter').value='';$('kind').value='';$('treatment').value='';search();$('q').focus(); });
+function chapterText() {
+  const key=$('chapter').value, box=$('full-chapter');
+  box.hidden=!key;
+  box.open=false;
+  $('chapter-text').textContent=key ? status.chapters[key].title : '';
+}
+$('chapter').addEventListener('change',chapterText);
+$('reset').addEventListener('click',()=>{ $('q').value='';$('chapter').value='';$('kind').value='';$('treatment').value='';chapterText();search();$('q').focus(); });
 $('more').addEventListener('click',more);
 $('treatment').addEventListener('change',()=>{if(selected)describe(selected);});
 try {
   [status,rates]=await Promise.all([get('status.json'),get('rates.json')]);
-  for(const key of Object.keys(status.chapters).sort()) $('chapter').add(new Option(key+' · '+status.chapters[key].title,key));
+  for(const key of Object.keys(status.chapters).sort()) $('chapter').add(new Option(chapterLabel(key,status.chapters[key].title),key));
   for(const key of status.treatments) $('treatment').add(new Option(key,key));
   const params=new URLSearchParams(location.search);
-  $('q').value=params.has('code')?params.get('code').slice(0,160):'6401.10.11.00';$('submit').disabled=false;
+  $('q').value=(params.get('q')??params.get('code')??'6401.10.11.00').slice(0,160);$('submit').disabled=false;
   if(params.has('treatment')) $('treatment').value=params.get('treatment');
   await search();
 } catch { $('count').textContent='Could not load the lookup. The source links and worked examples below remain available.';}
