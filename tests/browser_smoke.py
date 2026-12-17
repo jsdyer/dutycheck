@@ -56,6 +56,21 @@ def main():
                 page.screenshot(path=str(out/"desktop.png"));page.set_viewport_size({"width":320,"height":700})
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 page.screenshot(path=str(out/"mobile.png"));assert not errors,errors
+                page.goto(base+'?code=090111&origin=Brazil&year=2025&classification=HS2022&treatment=UST')
+                expect(page.locator('#origin')).to_contain_text("Brazil · 2025")
+                expect(page.locator('#selected h3')).to_have_text('0901.11.00')
+                expect(page.locator('#treatment')).to_have_value('')
+                assert page.locator('#origin a').get_attribute('href')=='/importtrail/origin-share/?code=090111&origin=Brazil&year=2025'
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.fill('#q','040610')
+                page.click('#submit')
+                expect(page.locator('#origin')).to_be_hidden()
+                expect(page.locator('#selected h3')).to_have_text('Which item applies?')
+                assert not page.locator('#schedule table').count()
+                page.locator('#results button[data-code="0406.10.20"]').click()
+                expect(page.locator('#schedule')).to_contain_text('Rates from 0406.10.20')
+                assert page.locator('#selected a[href*="origin-share"]').get_attribute('href')=='/importtrail/origin-share/?code=040610'
+                assert not errors,errors
                 no=b.new_context(java_script_enabled=False).new_page();no.goto(base)
                 no.get_by_role("link",name="6401.10.11.00 Which row supplies the rate for these riding boots?").click()
                 expect(no.locator("table")).to_contain_text("20%");expect(no.locator("table")).to_contain_text("35%")

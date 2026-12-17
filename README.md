@@ -3,6 +3,7 @@
 [Look up Canadian tariff items and statistical suffixes](https://coolcode.ca/dutycheck/). Search a code with or without dots, a product description, or words from its classification path. Narrow by chapter or row type and highlight a tariff treatment.
 
 <!-- coolcode:guide -->
+Try the six-digit code 040610. Choose the Canadian tariff item first, then follow the trade link to compare origins. A country from Import Trail never selects a tariff treatment.
 Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate.
 <!-- /coolcode:guide -->
 
@@ -13,6 +14,10 @@ The named T2026-3 edition is effective December 1, 2026. CBSA publishes the Engl
 Eight-digit items carry substantive rate columns. Ten-digit statistical suffixes and nine-digit statistical groupings look up the exact first eight digits, preserving leading zeroes. Shorter headings are navigational and have no rate schedule. Blank treatment fields remain “No rate listed”. The full text of specific, compound and quota-conditioned rates is preserved. The chapter’s published notes and wording remain authoritative. A rate search cannot establish classification, qualifying origin, eligibility or total taxes and fees. [CBSA origin guidance](https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html).
 
 [Worked footwear classification](https://coolcode.ca/dutycheck/footwear-6401101100/) · [Fresh cheese and quota-conditioned rates](https://coolcode.ca/dutycheck/tariff-treatments/). Both pages contain usable examples without JavaScript. The lookup reads static files on demand. Typed searches stay in the tab. Preset links include the search in their URL. The shared visitor counter receives the tool ID.
+
+## Compare trade and tariff classifications
+
+[Unroasted, non-decaffeinated coffee from Brazil in 2025](https://coolcode.ca/dutycheck/?code=090111&origin=Brazil&year=2025&classification=HS2022) shows the current edition alongside a historical trade selection. Only the product code, classification, year and origin are needed. A six-digit lookup with several Canadian tariff items waits for a choice. The comparison returns only the six digits and, for matching codes, the supplied year and origin to Import Trail when clicked. No visitor search text is included.
 
 ## Expand or customize
 

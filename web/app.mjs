@@ -1,7 +1,8 @@
-import {digits,level,ancestry,rateItem,searchRows,chapterLabel} from './model.mjs?v=2';
+import {digits,level,ancestry,rateItem,searchRows,chapterLabel,tradeContext,originLink} from './model.mjs?v=3';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const link=(label,url)=>{const n=el('a',label);n.href=url;return n;};
+let context=null;
 let status, rates, selected, selectedMap, found=[], shown=0, run=0, selectionRun=0;
 const files=new Map();
 function get(file) {
@@ -25,6 +26,8 @@ function describe(row) {
     const li=el('li','');li.append(el('b',part.code),' ',el('span',part.description));list.append(li);
   }
   article.append(el('h4','Classification path'),list,link('Read the official chapter and its notes ↗',status.chapters[row.code.slice(0,2)].url));
+  const route=originLink(row.code,context);
+  if(route) article.append(link('Compare trade by origin for HS '+digits(row.code).slice(0,6)+' in Import Trail →',route));
   const owner=rateItem(row,selectedMap), panel=$('schedule');panel.replaceChildren();
   $('treatment-controls').hidden=!owner;
   if (!owner) {
@@ -67,6 +70,7 @@ function more() {
   shown=end;$('more').hidden=end===found.length;
 }
 async function search() {
+  $('origin').hidden=true;
   const token=++run;selectionRun++;selected=null;found=[];shown=0;
   $('results').replaceChildren();$('more').hidden=true;$('selected').replaceChildren();$('schedule').replaceChildren();$('treatment-controls').hidden=true;
   const query=$('q').value.trim(),chapter=$('chapter').value,kind=$('kind').value;
@@ -81,7 +85,21 @@ async function search() {
     found=searchRows(rows,query,chapter,kind);
     $('count').textContent=found.length?`${found.length.toLocaleString()} matching ${found.length===1?'row':'rows'}. Select a code to read its classification and rates.`:'No matches. Try another product name, fewer words, a shorter code or All chapters.';
     if(found.some(r=>r.hint)) $('count').textContent+=' Search guide labels suggest places to look. Check the official wording, chapter notes and your product specifications before choosing a code.';
-    more();if(found.length) await choose(found[0].code);
+    more();
+    const items=found.filter(row=>level(row.code)==='Tariff item');
+    if(context && numeric===context.code) {
+      const banner=$('origin');
+      banner.hidden=false;
+      const heading=el('h3',context.origin+' · '+context.year+' imports · HS '+context.code);
+      const info=el('p','The link used HS 2022. This tariff is '+status.edition+', effective '+status.effective_date+'. The trade year and country do not select a duty rate.');
+      banner.replaceChildren(heading,info);
+      if (items.length>1) banner.append(el('p',items.length+' tariff items match. Choose the eight-digit item that describes your goods to see its rates.'));
+      if (!found.length) banner.append(el('p','No matching code in this edition with these filters. Check the chapter and classification before comparing.'));
+      banner.append(link('Return to the '+context.year+' origin comparison →',originLink(context.code,context)));
+    }
+    if(numeric.length===6 && items.length>1) {
+      $('selected').replaceChildren(el('h3','Which item applies?'),el('p','Several Canadian tariff items share these six digits. Select one from the results to read its wording and rates.'));
+    } else if(found.length) await choose(items.length===1 && numeric.length===6 ? items[0].code : found[0].code);
   } catch(e){if(token===run)$('count').textContent=e.message;}
 }
 $('search').addEventListener('submit',e=>{e.preventDefault();if(status)search();});
@@ -101,6 +119,7 @@ try {
   for(const key of status.treatments) $('treatment').add(new Option(key,key));
   const params=new URLSearchParams(location.search);
   $('q').value=(params.get('q')??params.get('code')??'6401.10.11.00').slice(0,160);$('submit').disabled=false;
-  if(params.has('treatment')) $('treatment').value=params.get('treatment');
+  context=tradeContext(params,status.effective_date);
+  if(!context && params.has('treatment')) $('treatment').value=params.get('treatment');
   await search();
 } catch { $('count').textContent='Could not load the lookup. The source links and worked examples below remain available.';}

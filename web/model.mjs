@@ -99,3 +99,23 @@ export function searchRows(rows, query, chapter='', kind='') {
   }
   return matches.sort((a,b)=>b.rank-a.rank).map(m=>m.row);
 }
+
+// The trade series is an annual HS6 observation. It does not identify an
+// eight-digit Canadian tariff item or determine eligibility for a treatment.
+export function tradeContext(params, effective) {
+  if (params.has('q') || ['code','year','origin','classification'].some(k=>params.getAll(k).length!==1)) return null;
+  const code=params.get('code'), year=params.get('year'), origin=params.get('origin').trim();
+  if (!/^\d{6}$/.test(code) || !/^\d{4}$/.test(year) || params.get('classification')!=='HS2022'
+      || year<'2022' || year>effective.slice(0,4) || !/^[\p{L}][\p{L}\p{M} .,’'()&-]{0,95}$/u.test(origin)) return null;
+  return {code,year,origin};
+}
+export function originLink(item,context) {
+  const code=digits(item).slice(0,6);
+  if(!/^\d{6}$/.test(code))return null;
+  const query=new URLSearchParams({code});
+  if(context?.code===code) {
+    query.set('origin',context.origin);
+    query.set('year',context.year);
+  }
+  return '/importtrail/origin-share/?'+query;
+}

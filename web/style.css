@@ -126,3 +126,7 @@ tbody tr:nth-child(even) {background:#faf5ef}
   .intro {font-size:1rem}
   .tool button {font-size:.91rem;padding-inline:.75rem}
 }
+
+#origin{padding:1rem 1.2rem;background:#f6eccf;border-left:4px solid #915e11;border-radius:.4rem;margin:1.25rem 0;overflow-wrap:anywhere}
+#origin h3,#origin p{margin:0 0 .5rem}
+#origin a,#selected>a{display:block;width:fit-content;margin-top:.65rem;font-weight:650}
