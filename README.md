@@ -41,3 +41,7 @@ python tests/browser_smoke.py
 ```
 
 The collector and offline build use Python's standard library. The browser check uses Playwright and Chromium and accepts `CHROMIUM_EXECUTABLE` for a local browser.
+
+## Check a courier bill
+
+[Reconcile an invoice](https://coolcode.ca/dutycheck/#invoice) using fictional numbers or amounts typed in this tab. The tool subtracts entered duty, tax, brokerage, handling, disbursement and other charges from the amount collected plus prepayments. For net invoice lines omit prepayments. A blank amount collected leaves the difference unknown. A blank fee is flagged as missing. The separate estimate comparison assumes an estimate of the amount due on delivery. Nothing here calculates tariff treatment, infers tax, or decides whether the carrier owes a refund. No amount enters a URL or local storage.

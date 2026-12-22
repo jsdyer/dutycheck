@@ -130,3 +130,19 @@ tbody tr:nth-child(even) {background:#faf5ef}
 #origin{padding:1rem 1.2rem;background:#f6eccf;border-left:4px solid #915e11;border-radius:.4rem;margin:1.25rem 0;overflow-wrap:anywhere}
 #origin h3,#origin p{margin:0 0 .5rem}
 #origin a,#selected>a{display:block;width:fit-content;margin-top:.65rem;font-weight:650}
+#invoice{margin:2rem 0;padding:clamp(1rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--wine);scroll-margin:1rem}
+#invoice h2{margin:.3rem 0;font-size:clamp(1.5rem,3vw,2.2rem)}
+#invoice p{max-width:85ch}
+.invoice-grid{display:grid;grid-template-columns:3fr 2fr;gap:1.3rem;align-items:start}
+#invoice-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;align-items:end}
+#invoice-form label{font-size:.86rem;font-weight:650;display:block;min-width:0}
+#invoice-form input{width:100%;display:block;margin-top:.35rem;padding:.6rem;border:1px solid #916f67;background:white;color:var(--ink);font:1rem/1.35 system-ui;border-radius:.25rem}
+#invoice-form>div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem}
+#invoice-empty{background:var(--wine);color:white}
+.bill-slip{padding:1.2rem;background:var(--paper);border-bottom:3px dashed var(--line);min-width:0;overflow-wrap:anywhere}
+.bill-slip strong{font:700 1.4rem/1.25 Georgia,serif;color:var(--wine)}
+.bill-slip dl>div{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.bill-slip dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700}
+.bill-slip dl>div:last-child{border-top:1px solid var(--line);padding-top:.45rem;margin-top:.45rem}
+.bill-help,.bill-slip p{font-size:.91rem;color:var(--muted)}
+@media(max-width:880px){.invoice-grid{grid-template-columns:1fr}#invoice-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
