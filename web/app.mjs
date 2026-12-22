@@ -123,32 +123,3 @@ try {
   if(!context && params.has('treatment')) $('treatment').value=params.get('treatment');
   await search();
 } catch { $('count').textContent='Could not load the lookup. The source links and worked examples below remain available.';}
-
-import {reconcile} from './invoice.mjs';
-{
- const panel=$('invoice-form'),output=$('invoice-answer'),totals=$('invoice-totals');
- const fmt=c=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(Math.abs(c)/100);
- function review(){
-  try{
-   const inputs=Object.fromEntries(new FormData(panel));
-   const {government,carrier,listed,credited,gap,difference,missing}=reconcile(inputs);
-   const lines=[['Duty + tax',government],['Carrier + other',carrier],['Listed after credit',listed-credited]];
-   totals.replaceChildren(...lines.map(([name,amount])=>{
-    const part=el('div','');part.append(el('dt',name),el('dd',(amount<0?'−':'')+fmt(amount)));return part;
-   }));
-   const result=gap===null?'Enter the amount collected to check the difference.':gap>0?fmt(gap)+' still unexplained':gap<0?fmt(gap)+' more listed than collected':'The entered amounts balance.';
-   output.textContent=result;
-   $('invoice-explain').textContent=[
-    gap===null?'':gap>0?'Check for an unlisted charge or a credit already deducted.':gap<0?'Look for a missing credit or duplicate line.':'Check the original invoice before drawing conclusions.',
-    difference===null?'':difference===0?'The amount collected matches the estimate.':fmt(difference)+(difference>0?' above':' below')+' the estimated amount due.',
-    missing.length?'No amount entered for '+missing.join(', ')+'. Only entered lines count.':'',
-    credited>listed?'The credit exceeds the charges entered.':''
-   ].filter(Boolean).join(' ');
-  }catch(error){totals.replaceChildren();output.textContent=error.message;$('invoice-explain').textContent='';}
- }
- panel.addEventListener('input',review);
- panel.addEventListener('submit',event=>event.preventDefault());
- $('invoice-empty').onclick=()=>{for(const input of panel.querySelectorAll('input'))input.value='';review();panel.elements.collected.focus();};
- $('invoice-example').onclick=()=>{panel.reset();review();};
- review();
-}

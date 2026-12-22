@@ -8,15 +8,67 @@ ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
+def worksheet(page,base,requests):
+    page.goto(base+"invoice/#mail")
+    expect(page.locator("#receipt-kind")).to_contain_text("Postal mail")
+    expect(page.locator("#invoice-answer")).to_contain_text("balance")
+    expect(page.locator("[name=brokerage]")).to_be_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("[data-kind=traveller]").press("Enter")
+    expect(page.locator("#credit-section")).to_be_hidden()
+    expect(page.locator("#estimate-note")).to_contain_text("$5.00 above")
+    page.locator("[data-kind=courier]").click()
+    expect(page.locator("#estimate-note")).to_contain_text("Matches")
+    page.locator("[name=scope]").select_option("total")
+    expect(page.locator("#estimate-note")).to_contain_text("$28.00 above")
+    page.locator("[name=credit]").select_option("gross")
+    expect(page.locator("#invoice-answer")).to_contain_text("Enter the prepaid")
+    page.locator("[name=collected]").fill("44")
+    page.locator("[name=prepaid]").fill("10")
+    expect(page.locator("#invoice-answer")).to_contain_text("balance")
+    page.locator("[name=credit]").select_option("net")
+    expect(page.locator("#invoice-answer")).to_contain_text("$10.00 more")
+    page.locator("[name=brokerage]").fill("bad")
+    expect(page.locator("#bill-save")).to_be_disabled()
+    expect(page.locator("[name=brokerage]")).to_have_attribute("aria-invalid", "true")
+    before=list(requests)
+    page.locator("[name=brokerage]").fill("129.59")
+    page.locator("[data-kind=mail]").click()
+    page.locator("[data-kind=courier]").click()
+    expect(page.locator("[name=brokerage]")).to_have_value("129.59")
+    assert before==requests
+    assert "129.59" not in page.url
+    assert page.evaluate("!localStorage.length && !sessionStorage.length")
+    with page.expect_download() as capture:
+        page.locator("#bill-save").click()
+    receipt=capture.value.path().read_text()
+    assert "Brokerage,129.59" in receipt and "Credit deducted here,0.00" in receipt
+    page.emulate_media(media="print")
+    expect(page.locator("#print-lines")).to_be_visible()
+    expect(page.locator("#invoice-form")).to_be_hidden()
+    page.emulate_media(media="screen")
+    page.locator("#invoice-empty").click()
+    expect(page.locator("[name=collected]")).to_be_focused()
+    expect(page.locator("#invoice-totals")).to_contain_text("Unknown")
+    assert page.url.endswith("/invoice/#courier")
+    page.set_viewport_size({"width":1280,"height":850})
+    page.locator("#invoice-example").click()
+    expect(page.locator("#invoice-answer")).to_contain_text("$6.00 still unexplained")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+
+
 def main():
+    if os.getenv("CHROMIUM_EXECUTABLE"):
+        expect.set_options(timeout=120000)
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copytree(ROOT/"dist",Path(tmp)/"dutycheck")
         http=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=tmp))
         threading.Thread(target=http.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as pw:
-                b=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+                b=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"), timeout=150000)
                 page=b.new_page(viewport={"width":1240,"height":850})
+                page.set_default_timeout(120000)
                 errors=[];requests=[]
                 page.on("pageerror",lambda err:errors.append(str(err)));page.on("request",lambda r:requests.append(r.url))
                 base=f"http://127.0.0.1:{http.server_port}/dutycheck/"
@@ -77,6 +129,8 @@ def main():
                 page.locator('#results button[data-code="0406.10.20"]').click()
                 expect(page.locator('#schedule')).to_contain_text('Rates from 0406.10.20')
                 assert page.locator('#selected a[href*="origin-share"]').get_attribute('href')=='/importtrail/origin-share/?code=040610'
+                assert not errors,errors
+                worksheet(page,base,requests)
                 assert not errors,errors
                 no=b.new_context(java_script_enabled=False).new_page();no.goto(base)
                 no.get_by_role("link",name="6401.10.11.00 Which row supplies the rate for these riding boots?").click()

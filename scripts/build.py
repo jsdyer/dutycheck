@@ -122,7 +122,10 @@ def build(root=ROOT):
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
         index = stage / "index.html"
-        page = index.read_text(encoding="utf-8")
+        fragment = stage / "worksheet.fragment.html"
+        worksheet = fragment.read_text(encoding="utf-8")
+        fragment.unlink()
+        page = index.read_text(encoding="utf-8").replace("<!-- bill worksheet -->", worksheet)
         common = read_common_pages(root)
         links = ' · '.join(f'<a href="./{entry["slug"]}/">{escape(entry["title"])}</a>' for entry in common)
         marker = "<!-- common-use-links -->"
@@ -140,7 +143,8 @@ def build(root=ROOT):
                 raise ValueError("Common-use HTML must not be a symlink")
             preset = dict(tool, title=entry["title"], description=entry["description"],
                           url=f'{tool["url"]}{entry["slug"]}/')
-            body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
+            template = definition.read_text(encoding="utf-8").replace("<!-- bill worksheet -->", worksheet)
+            body = render_page(template, preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         publish(stage, load(root), tool)
         (stage / ".nojekyll").touch()

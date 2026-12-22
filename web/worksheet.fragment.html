@@ -1,0 +1,81 @@
+<section id="invoice" aria-labelledby="invoice-title">
+  <div class="bill-heading">
+    <h2 id="invoice-title">Check your bill <span>CAD</span></h2>
+    <div class="bill-types" role="group" aria-label="How did the goods enter Canada?">
+      <button type="button" data-kind="courier" aria-pressed="true">Courier</button>
+      <button type="button" data-kind="mail" aria-pressed="false">Postal mail</button>
+      <button type="button" data-kind="traveller" aria-pressed="false">Traveller</button>
+    </div>
+  </div>
+  <p id="route-help"></p>
+  <noscript><p>Enable JavaScript for the worksheet. In a fictional $60 courier collection, $8 duty plus $24 tax and $22 brokerage account for $54. Ask for an itemized invoice to check the remaining $6.</p></noscript>
+  <div class="bill-grid" id="bill-work" hidden>
+    <div class="bill-mobile"><a href="#receipt"><span id="mobile-due"></span> ↓</a></div>
+    <form id="invoice-form" autocomplete="off">
+      <div class="bill-actions">
+        <span id="input-state">Fictional example</span>
+        <button id="invoice-empty" type="button">Start blank</button>
+        <button id="invoice-example" type="button">Restore example</button>
+      </div>
+      <p class="bill-note">Enter each amount once. Use 0 for no charge and leave unknowns blank. Your entries stay in this tab.</p>
+      <fieldset><legend><span>01</span> Payment and estimate</legend>
+        <div class="bill-inputs">
+          <label><span id="paid-label">Amount collected</span><input inputmode="decimal" name="collected" placeholder="Unknown"></label>
+          <label>Estimate (optional)<input inputmode="decimal" name="estimate" placeholder="Unknown"></label>
+          <label class="bill-wide">What did the estimate cover?
+            <select name="scope"><option value="government">Duty and tax only</option><option value="total">Total due after credits</option></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset><legend><span>02</span> Government charges</legend>
+        <div class="bill-inputs">
+          <label>Duty including surtax<input inputmode="decimal" name="duty" placeholder="Unknown"></label>
+          <label>Import taxes<input inputmode="decimal" name="tax" placeholder="Unknown"></label>
+        </div>
+      </fieldset>
+      <fieldset id="service-section"><legend><span>03</span> <b id="service-title">Service charges</b></legend>
+        <div class="bill-inputs">
+          <label>Brokerage<input inputmode="decimal" name="brokerage" placeholder="Unknown"></label>
+          <label>Disbursement<input inputmode="decimal" name="disbursement" placeholder="Unknown"></label>
+          <label>Handling<input inputmode="decimal" name="handling" placeholder="Unknown"></label>
+          <label>Other service charges<input inputmode="decimal" name="other" placeholder="Unknown"></label>
+        </div>
+        <p class="bill-note">Include tax on the service itself in other charges if it appears separately. Exclude the item price and any shipping paid outside this bill.</p>
+      </fieldset>
+      <fieldset id="credit-section"><legend><span>04</span> Prepaid charges</legend>
+        <div class="bill-inputs">
+          <label>Invoice lines<select name="credit"><option value="none">No credit</option><option value="gross">Before credit</option><option value="net">Already reduced</option></select></label>
+          <label>Prepaid credit<input inputmode="decimal" name="prepaid" placeholder="Unknown"></label>
+        </div>
+        <p id="credit-note" class="bill-note"></p>
+      </fieldset>
+      <a class="bill-jump" href="#receipt">See the comparison ↓</a>
+    </form>
+    <aside id="receipt" tabindex="-1" aria-label="Bill comparison">
+      <div class="slip">
+        <div class="slip-meta"><span id="receipt-kind"></span><span>CAD</span></div>
+        <div role="status" aria-atomic="true">
+          <strong id="invoice-answer"></strong>
+          <p id="invoice-explain"></p>
+        </div>
+        <div id="breakdown">
+          <div id="bill-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <dl id="invoice-totals"></dl>
+          <div id="estimated">
+            <p class="eyebrow" id="comparison-title"></p>
+            <dl id="estimate-totals"></dl>
+            <b id="estimate-note"></b>
+          </div>
+          <div id="print-lines"><h3>Invoice lines</h3><dl></dl></div>
+          <p id="bill-next"></p>
+        </div>
+        <div class="slip-end" aria-hidden="true"></div>
+      </div>
+      <div class="export">
+        <button id="bill-print" type="button">Print receipt</button>
+        <button id="bill-save" type="button">Save CSV</button>
+      </div>
+      <p class="bill-note">This compares the amounts entered. A difference alone cannot establish an overcharge.</p>
+    </aside>
+  </div>
+</section>

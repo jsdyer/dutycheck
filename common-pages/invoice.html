@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>{{TITLE}} and courier fees · Duty Check</title>
+  <meta name="theme-color" content="#4b182a">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../worksheet.css">
+  <script type="module" src="../worksheet.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body class="receipt-page" data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#invoice">Skip to the worksheet</a>
+  <header>
+    <a class="brand" href="../"><img src="../mark.svg" width="36" height="36" alt="">Duty Check</a>
+    <nav><a href="../#lookup">Tariff lookup</a><a href="#sources">Sources</a><a href="https://coolcode.ca/">CoolCode.ca</a></nav>
+  </header>
+  <main>
+    <div class="bill-hero">
+      <div>
+        <p class="eyebrow">PERSONAL IMPORTS &nbsp; / &nbsp; CANADA</p>
+        <h1>Where did the extra charges come from?</h1>
+        <p>Compare your customs bill with the estimate. See how much went to duty and tax, what the carrier charged and what still needs a closer look.</p>
+        {{COMMITMENTS}}
+      </div>
+      <svg viewBox="0 0 360 238" aria-hidden="true" class="parcel">
+        <defs>
+          <pattern id="paper" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.4" fill="#ec9780"/></pattern>
+          <pattern id="bars" width="14" height="30" patternUnits="userSpaceOnUse"><path d="M1 0v30m10 0V0" stroke="#4b182a" stroke-width="2"/><path d="M6 0v30" stroke="#4b182a" stroke-width="4"/></pattern>
+        </defs>
+        <rect width="360" height="238" fill="url(#paper)" opacity=".32"/>
+        <path d="M16 160h49m-42-15h20m250-119h47m-10 15h-20" stroke="#ffd088" stroke-width="3" stroke-linecap="round"/>
+        <ellipse fill="#321020" rx="141" ry="16" cx="195" cy="212"/>
+        <g stroke-linejoin="round" stroke="#3d162c" stroke-width="2">
+          <path fill="#ffca7f" d="M46 77l110-44 127 46-111 50z"/>
+          <path fill="#ee8a65" d="M46 77l126 52v94L46 169z"/>
+          <path fill="#bc554d" d="M172 129l111-50v92l-111 52z"/>
+          <path fill="#ffedbc" stroke="none" d="M99 99l111-46 22 7-112 48v30l-21-9z"/>
+          <path fill="#fff7e5" d="M62 115l29 12v26l-29-13z"/>
+          <path stroke="#57213a" fill="none" d="M68 132v-9l-4 3m4-3 3 6m9 9v-9l-4 3m4-3 4 6"/>
+          <path fill="#42182a" d="M152 53l87 30 10-5-88-29z"/>
+        </g>
+        <g transform="rotate(8 249 109)">
+          <path d="M157 63q-1-45 29-46h97q22 0 22 22v146l-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6-9 6-9-6V44q0-18-10-20-13 1-13 42z" fill="#ffedbc" stroke="#451529" stroke-width="2"/>
+          <path d="M197 46h40m-40 8h25" stroke="#632539" stroke-width="4"/>
+          <path d="M198 72h96m-96 54h96" stroke="#7b323b" stroke-dasharray="4 3" stroke-width="2"/>
+          <path d="M198 86h36m-36 13h58m-58 13h44m30-26h21m-21 13h21m-21 13h21" stroke="#97464b" stroke-width="4"/>
+          <rect x="199" y="138" width="93" height="23" fill="url(#bars)"/>
+          <circle cx="273" cy="47" r="16" fill="#328780" stroke="#163e44" stroke-width="1.5"/>
+          <path d="M266 47l5 5 9-11" stroke="#fff" fill="none" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
+    <!-- bill worksheet -->
+    <section id="sources">
+      <p class="eyebrow">BEFORE YOU ASK FOR A REVIEW</p>
+      <h2>Which part of the bill needs checking?</h2>
+      <div class="bill-links">
+        <div>
+          <h3>Duty or tax</h3>
+          <p>Keep the purchase invoice and customs assessment. Verify the value, item and origin. The country a package shipped from cannot establish tariff treatment.</p>
+          <a href="../#lookup">Look up a tariff line</a>
+          <a href="https://www.cbsa-asfc.gc.ca/import/courier/crig-robi-eng.html">CBSA personal import refunds</a>
+        </div>
+        <div>
+          <h3>Carrier fees</h3>
+          <p>Ask the courier or broker for each service charge and any tax on it. For postal mail, compare the E14 with the Canada Post receipt.</p>
+          <a href="https://www.cbsa-asfc.gc.ca/import/courier/elg-rfnd-rmbrsmnt-eng.html">What the CBSA can review</a>
+          <a href="https://www.canadapost-postescanada.ca/cpc/en/support/articles/customs-requirements/customs-duty-taxes-and-exemptions.page">Canada Post handling fees</a>
+        </div>
+        <div>
+          <h3>Your estimate</h3>
+          <p>A traveller’s personal-use estimate covers duty and tax and omits surtaxes. Compare it with a border receipt. Check the scope of a seller’s or courier’s quote separately.</p>
+          <a href="https://www.cbsa-asfc.gc.ca/travel-voyage/dte-acl/est-cal-eng.html">CBSA traveller estimator</a>
+          <a href="https://www.cbsa-asfc.gc.ca/import/personal-personnel/postal-postale-eng.html">CBSA postal imports</a>
+        </div>
+      </div>
+      <p class="bill-footnote">Guidance checked December 22, 2026. This worksheet uses your figures and does not calculate tariff eligibility, exemptions or refunds.</p>
+      <p class="bill-neighbours">Check the <a href="/fxreceipt/">exchange rate with FX Receipt</a>, track a <a href="/returnledger/">return deadline</a> or <a href="/cardreceipt/">compare card rewards</a>.</p>
+    </section>
+  </main>
+  <footer><a href="{{SOURCE_URL}}">Code and source history</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

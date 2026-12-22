@@ -5,6 +5,7 @@
 <!-- coolcode:guide -->
 Try the six-digit code 040610. Choose the Canadian tariff item first, then follow the trade link to compare origins. A country from Import Trail never selects a tariff treatment.
 Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate.
+In the customs bill worksheet, a fictional $60 collection includes $8 duty, $24 tax and $22 brokerage. The $32 duty and tax estimate matches, yet $6 is still unexplained. Try $28 brokerage, then switch the estimate to total due. Postal mail and traveller receipts use separate lines.
 <!-- /coolcode:guide -->
 
 ## What the lookup covers
@@ -19,7 +20,20 @@ Eight-digit items carry substantive rate columns. Ten-digit statistical suffixes
 
 [Unroasted, non-decaffeinated coffee from Brazil in 2025](https://coolcode.ca/dutycheck/?code=090111&origin=Brazil&year=2025&classification=HS2022) shows the current edition alongside a historical trade selection. Only the product code, classification, year and origin are needed. A six-digit lookup with several Canadian tariff items waits for a choice. The comparison returns only the six digits and, for matching codes, the supplied year and origin to Import Trail when clicked. No visitor search text is included.
 
+## Check a customs bill
+
+Use the [standalone worksheet](https://coolcode.ca/dutycheck/invoice/) or the same controls [below the tariff search](https://coolcode.ca/dutycheck/#invoice). Choose a [courier](https://coolcode.ca/dutycheck/invoice/#courier), [postal delivery](https://coolcode.ca/dutycheck/invoice/#mail) or [traveller receipt](https://coolcode.ca/dutycheck/invoice/#traveller). Each starts as a fictional example. Start blank clears the selected example. Switching retains edits to each route in memory on that page. The worksheet uses no uploads, storage or URL parameters. The print and CSV actions export the current route only.
+
+Enter CAD amounts to the cent. Use 0 to confirm no charge and leave unknowns blank. The partial gap equals the amount collected minus entered government and service lines plus a separately applied credit. Select “Before credit” and enter the prepaid amount only for a bill that still lists full charges. “Already reduced” ignores any previously entered credit. If either the payment or an applicable credit is missing, the gap is unknown. A positive gap can be a missing line. A negative gap can be a missing credit or duplicated charge. Neither proves an overcharge.
+
+Compare a duty and tax estimate with the government lines, or a quote of the total due with the final amount collected. A government comparison requires both duty and tax. Use like-for-like estimates, especially if the lines already reflect credits. The worksheet does not calculate duties, taxes, tariff eligibility, refunds or shipping. In the mail example, $24 duty and tax plus $9.95 handling accounts for $33.95. In the traveller example, the $45 paid balances with the assessment even though the $40 estimate was lower.
+
+Official context checked December 22, 2026 — [CBSA postal imports and E14](https://www.cbsa-asfc.gc.ca/import/personal-personnel/postal-postale-eng.html), [Canada Post handling](https://www.canadapost-postescanada.ca/cpc/en/support/articles/customs-requirements/customs-duty-taxes-and-exemptions.page), [CBSA traveller estimator](https://www.cbsa-asfc.gc.ca/travel-voyage/dte-acl/est-cal-eng.html) and [refund eligibility](https://www.cbsa-asfc.gc.ca/import/courier/elg-rfnd-rmbrsmnt-eng.html).
+
 ## Expand or customize
+
+Edit the route examples and fee selections in `modes` in `web/invoice.mjs`. Recheck the linked guidance before changing examples, including the postal handling amount. All amounts are editable and no rate is applied automatically. The builder inserts `web/worksheet.fragment.html` on both pages. Keep the standalone title and description in `common-pages/manifest.json`, with source links and the illustration in `common-pages/invoice.html`. Update the invoice tests and the marked guide when changing a worked result. This worksheet has no collector and leaves the weekly tariff schedule intact.
+
 
 The masthead and tab icon use the same local `web/mark.svg` on the search page and guides. Keep it in sync with the dutycheck icon in the CoolCode directory. Edit colours and responsive layout in `web/style.css`, then rebuild and run the browser checks below.
 
@@ -41,7 +55,3 @@ python tests/browser_smoke.py
 ```
 
 The collector and offline build use Python's standard library. The browser check uses Playwright and Chromium and accepts `CHROMIUM_EXECUTABLE` for a local browser.
-
-## Check a courier bill
-
-[Reconcile an invoice](https://coolcode.ca/dutycheck/#invoice) using fictional numbers or amounts typed in this tab. The tool subtracts entered duty, tax, brokerage, handling, disbursement and other charges from the amount collected plus prepayments. For net invoice lines omit prepayments. A blank amount collected leaves the difference unknown. A blank fee is flagged as missing. The separate estimate comparison assumes an estimate of the amount due on delivery. Nothing here calculates tariff treatment, infers tax, or decides whether the carrier owes a refund. No amount enters a URL or local storage.

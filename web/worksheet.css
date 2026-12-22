@@ -1,0 +1,111 @@
+/* The parcel label and the carbon-copy receipt share the tariff lookup's postal colours. */
+.bill-hero {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:1.2rem;background:var(--wine);color:#fff9ed;padding:clamp(1.15rem,3.1vw,2.6rem);margin-top:1.1rem;border-radius:.35rem}
+.bill-hero .eyebrow {color:#ffbe95;letter-spacing:.15em;margin-top:0}
+.bill-hero h1 {font-size:clamp(2.35rem,4.4vw,3.9rem);line-height:1.01;max-width:19ch;letter-spacing:-.04em;text-wrap:balance}
+.bill-hero p:not(.eyebrow) {max-width:56ch;font-size:1.075rem;line-height:1.42;margin-bottom:0}
+.bill-hero [data-coolcode-commitments] small {font-size:.81rem;color:#ffe0cf}
+.bill-hero a:focus-visible {outline-color:var(--gold)}
+.parcel {width:100%;max-height:14.5rem}
+#invoice {--teal:#106463;--coral:#bd4131;--gold-ink:#895102;scroll-margin-top:1rem;margin:2rem 0 1.3rem;border-top:4px solid var(--wine);padding-top:1.4rem}
+.receipt-page #invoice {border:0;margin-top:.45rem}
+.bill-heading,.bill-types,.bill-actions,.export,.slip-meta {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.bill-heading,.slip-meta {justify-content:space-between}
+.bill-heading h2 {margin:0;letter-spacing:-.03em}
+.bill-heading h2 span {display:inline-block;font:700 .84rem ui-monospace,monospace;letter-spacing:.1em;background:#eddccb;padding:.28rem .4rem;vertical-align:middle}
+.bill-types {display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--surface);border:1px solid var(--wine);border-radius:.3rem;overflow:hidden}
+#invoice button {font-size:.91rem;padding:.6rem .9rem;line-height:1.25;min-height:44px;background:transparent;border:1px solid #a47877}
+#invoice .bill-types button {border-radius:0;border:0;outline-offset:-4px}
+#invoice button[aria-pressed=true],#invoice #bill-print,#invoice #invoice-empty {background:var(--wine);color:white}
+#invoice button[aria-pressed=true]:focus-visible {outline-color:var(--gold)}
+#route-help {max-width:90ch;color:var(--muted);margin:.7rem 0 1.2rem}
+.bill-grid {display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);align-items:start;gap:clamp(.8rem,2vw,2rem)}
+.bill-grid>* {min-width:0}
+#invoice-form {background:var(--surface);border:1px solid var(--line);border-radius:.35rem;padding:clamp(1rem,2vw,1.5rem)}
+#input-state {font-weight:700;font-size:.88rem;color:var(--gold-ink);margin-right:auto}
+.bill-note,.bill-footnote {color:var(--muted);font-size:.89rem;margin:.7rem 0 0;line-height:1.48}
+#invoice fieldset {border:0;min-width:0;margin:1.35rem 0 0;padding:0}
+#invoice legend {color:var(--wine);font:700 1.17rem Georgia,serif;padding:0;padding-bottom:.5rem;border-bottom:1px dashed #c1998d;width:100%}
+#invoice legend span {display:inline-block;color:var(--coral);font:700 .85rem ui-monospace,monospace;margin-right:.45rem}
+.bill-inputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:end;margin-top:.85rem}
+.bill-wide {grid-column:1/-1}
+.bill-inputs label {min-width:0;font-size:.88rem;font-weight:650;line-height:1.35}
+.bill-inputs input,.bill-inputs select {font:500 1rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;width:100%;min-height:45px;display:block;padding:.55rem .65rem;color:var(--ink);background:white;border:1px solid #a07d75;margin:.3rem 0 0;border-radius:.25rem}
+.bill-inputs input {font-size:1.08rem}
+.bill-inputs input[aria-invalid] {border:2px solid #a22222;background:#fff1d6}
+.bill-inputs input::placeholder {color:#765c62;font-size:.94rem}
+.bill-jump,.bill-mobile {display:none}
+#receipt {position:sticky;top:1rem;scroll-margin-top:1rem;overflow-wrap:anywhere}
+.slip {position:relative;background:#fffef8;padding:1.3rem clamp(1rem,2.1vw,2rem);box-shadow:0 .45rem 1rem #63343316;border:1px solid #e7d6c2;border-top:6px solid var(--teal);font-variant-numeric:tabular-nums;line-height:1.42}
+.slip::after {content:"";position:absolute;inset:auto 0 -6px;height:7px;background:linear-gradient(-45deg,transparent 5px,#fffef8 0) 0 0/14px 7px,linear-gradient(45deg,transparent 5px,#fffef8 0) 0 0/14px 7px}
+.slip-meta,.slip .eyebrow {font:700 .78rem/1.45 ui-monospace,monospace;color:var(--teal);letter-spacing:.045em;text-transform:uppercase}
+#invoice-answer {display:block;font:700 clamp(1.6rem,2.45vw,2.25rem)/1.1 Georgia,serif;letter-spacing:-.03em;color:var(--wine);margin:.6rem 0}
+#invoice-explain,#bill-next {font-size:.93rem;margin:.4rem 0}
+#bill-bars {display:flex;height:.85rem;border-radius:.18rem;overflow:hidden;margin:1.1rem 0 .75rem}
+#bill-bars i {flex:0 1 0}
+#bill-bars :first-child,.slip dt::before {background:var(--teal)}
+#bill-bars :nth-child(2),.slip .service dt::before {background:#db8831}
+#bill-bars :last-child,.slip .gap dt::before {background:repeating-linear-gradient(125deg,#973648 0 4px,#f39283 4px 7px)}
+.slip dl {margin:.6rem 0 1rem;font-size:.94rem}
+.slip dl div {display:flex;justify-content:space-between;gap:.2rem .5rem;align-items:baseline;flex-wrap:wrap;margin:.33rem 0}
+.slip dd {margin:0 0 0 auto;font:700 1rem/1.35 ui-monospace,monospace}
+#bill-bars:not([hidden]) + dl :is(.public,.service,.gap) dt::before {display:inline-block;content:"";width:.7rem;height:.7rem;margin-right:.45rem;border-radius:.1rem}
+.slip dl .gap {font-weight:700;padding-top:.6rem;border-top:1px dashed #bda690}
+#estimated {margin:1rem 0 .85rem;padding:.9rem;background:#f1efdf}
+#estimated dl {margin:.4rem 0}
+#estimated .eyebrow {margin:0}
+#estimate-note {color:var(--teal)}
+.slip-end {height:1.5rem;width:31%;margin:1.25rem auto 0;background:repeating-linear-gradient(90deg,var(--wine) 0 2px,transparent 2px 4px,var(--wine) 4px 5px,transparent 5px 8px,var(--wine) 8px 12px,transparent 12px 14px);opacity:.75}
+.export {margin-top:1.25rem}
+.export button {flex:auto}
+#print-lines {display:none}
+#sources {margin:2.5rem 0 1.4rem;border-block:1px solid var(--line);padding:1rem 0;scroll-margin-top:1rem}
+.bill-links {display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;line-height:1.55;margin-bottom:1.25rem}
+.bill-links h3 {font-size:1.22rem;margin-bottom:.25rem}
+.bill-links p {margin:.35rem 0}
+.bill-links a {display:block;color:#782739;margin:.5rem 0;font-weight:650}
+.bill-alone,.bill-neighbours {padding:1rem;background:#f1e1cd;color:var(--wine)}
+@media (max-height:825px) {#receipt {position:static}}
+@media (max-width:870px) {
+  .bill-hero {padding:1.2rem;grid-template-columns:1fr 34%;gap:.55rem}
+  .bill-grid,.bill-links {grid-template-columns:1fr;gap:1rem}
+  #receipt {position:static}
+  .bill-types {width:100%}
+  .bill-mobile {display:block;position:sticky;top:0;background:var(--teal);color:white;font-weight:700;font-size:.95rem;z-index:2}
+  .bill-mobile a {display:block;padding:.72rem 1rem;outline-offset:-4px}
+  .bill-mobile a:focus-visible {outline-color:white}
+  #invoice :is(button,input,select),#receipt {scroll-margin-top:5rem}
+  .bill-jump {display:inline-block;margin-top:1rem;font-weight:700}
+  .bill-actions span {flex-basis:100%}
+  .bill-actions button {flex:auto}
+}
+@media (max-width:590px) {
+  .bill-hero {display:block;position:relative;overflow:hidden;margin-top:.55rem}
+  .bill-hero .eyebrow {margin-bottom:1rem;min-height:3rem;display:flex;align-items:center;max-width:54%;font-size:.67rem}
+  .parcel {position:absolute;right:.65rem;top:.25rem;width:36%;max-height:5.5rem}
+  .bill-hero h1 {font-size:clamp(1.94rem,8vw,2.65rem)}
+  .bill-hero p:not(.eyebrow) {font-size:.96rem}
+  .bill-inputs {gap:.7rem}
+  .bill-inputs label {font-size:.83rem}
+  #invoice button {padding:.6rem .32rem;font-size:.84rem}
+  .bill-inputs select {padding:.55rem .35rem}
+  #invoice label:has(select) {grid-column:1/-1}
+  #credit-section label:last-child {grid-column:1/-1}
+  #invoice-form {padding:.85rem}
+  #invoice legend {font-size:1.08rem}
+  .bill-links {gap:0}
+}
+@media print {
+  @page {margin:12mm}
+  :is(.print-bill,.receipt-page) {background:white;color:black;font-size:10pt;border:0}
+  :is(.print-bill,.receipt-page)>:not(main),:is(.print-bill,.receipt-page) main>:not(#invoice),
+  :is(.print-bill,.receipt-page) #invoice>:not(.bill-grid),#invoice-form,.bill-mobile,.export,.slip-end,.slip::after,#bill-bars {display:none}
+  #invoice,.bill-grid,#receipt,.slip,#print-lines {display:block;position:static;border:0;margin:0;padding:0;box-shadow:none;background:white}
+  #invoice::before {content:"Duty Check  /  Canadian customs bill  /  coolcode.ca/dutycheck/invoice/";display:block;margin-bottom:1em;font-weight:bold}
+  #invoice-answer {font-size:17pt}
+  #estimated {padding:0}
+  #print-lines h3 {margin:.7rem 0 0}
+  .slip dl {margin:.3rem 0}
+  .slip dl div {margin:.1rem 0}
+  .slip dl,.slip dd,#invoice-explain,#bill-next,.bill-note {font-size:10pt}
+}
+nav[aria-label="Common uses"] {margin-bottom:1rem;font-weight:650;color:var(--wine)}

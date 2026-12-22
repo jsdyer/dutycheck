@@ -1,7 +1,7 @@
 {
   "id": "dutycheck",
   "title": "Duty Check",
-  "description": "Find Canadian tariff entries using product names such as computer or laptop, official wording or a code. Check the classification path and published duty rates.",
+  "description": "Find Canadian tariff entries by product or code. Compare duty and tax with courier fees, a postal notice or a traveller receipt.",
   "category": "explorers",
   "tags": [
     "customs",
@@ -12,7 +12,13 @@
     "computer",
     "laptop",
     "HS code",
-    "customs duty"
+    "customs duty",
+    "brokerage",
+    "courier fees",
+    "Canada Post",
+    "customs invoice",
+    "handling",
+    "traveller"
   ],
   "icon": "package-search",
   "url": "/dutycheck/",
@@ -32,6 +38,10 @@
     {
       "path": "tariff-treatments/",
       "title": "Compare tariff rates and quota conditions"
+    },
+    {
+      "path": "invoice/",
+      "title": "Check a Canadian customs bill"
     }
   ]
 }

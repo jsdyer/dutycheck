@@ -102,6 +102,25 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "collides"):
             build(self.root)
 
+    def test_standalone_worksheet_uses_shared_template_and_is_discoverable(self):
+        shutil.copytree(ROOT / "common-pages", self.root / "common-pages")
+        build(self.root)
+        stage = self.root / "dist"
+        route = "https://coolcode.ca/dutycheck/invoice/"
+        self.assertIn(route, (stage / "sitemap.xml").read_text())
+        home = (stage / "index.html").read_text()
+        page = (stage / "invoice/index.html").read_text()
+        self.assertIn('href="./invoice/"', home)
+        self.assertIn(f'rel="canonical" href="{route}"',page)
+        self.assertIn('src="../mark.svg"', page)
+        self.assertIn('href="../worksheet.css"',page)
+        self.assertIn('src="../worksheet.mjs"',page)
+        self.assertFalse((stage / "worksheet.fragment.html").exists())
+        for source in (home,page):
+            self.assertEqual(source.count('id="invoice-form"'), 1)
+            self.assertEqual(source.count('data-coolcode-commitments'), 1)
+            self.assertNotIn('{{',source)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)
