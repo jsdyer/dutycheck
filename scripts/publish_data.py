@@ -58,7 +58,9 @@ def publish(stage: Path, data, tool):
         + "".join(f'<tr><th scope="row">{k} · {name}</th><td>{rate(foot,k)}</td></tr>' for k,name in foot_rows)
         + "</tbody></table><p>The MFN and UST entries can be checked in chapter 64. The workbook also includes a General Tariff column. "
         "A blank CCCT field supplies no rate under that treatment on this row. UST treatment depends on qualifying origin and the applicable requirements. Shipping the boots from the United States alone does not establish eligibility.</p>"
-        + "<p>"+example(foot+".00","Open this statistical code in Duty Check","UST")+" · "+link(status["chapters"]["64"]["url"],"CBSA chapter 64")+"</p>")
+        + "<p>"+example(foot+".00","Open this statistical code in Duty Check","UST")+" · "+link(status["chapters"]["64"]["url"],"CBSA chapter 64")+"</p>"
+        '<p>Import Trail lists <a href="https://coolcode.ca/importtrail/records/hs-640110/">Canadian importers of waterproof footwear with protective metal toe caps</a>. '
+        'The six-digit group covers several types of footwear. A listing alone cannot tell you which companies imported these riding boots.</p>')
     within="0406.10.10";over="0406.10.20"
     second=(
         "<p>Fresh cheese and curd under subheading 0406.10 illustrate why the full tariff item matters. "
@@ -69,7 +71,10 @@ def publish(stage: Path, data, tool):
         "Keep the full minimum clause when quoting the entry. The within-access line instead uses cents per kilogram.</p>"
         "<h2>Check the conditions</h2><p>Read the official chapter and applicable import requirements before choosing either item. "
         "A product description alone cannot establish access to a quota or eligibility for preferential treatment. A blank cell differs from an explicit “Free” entry.</p><p>"
-        +example(over,"Open the over-access item and its treatment columns","MFN")+" · "+link(status["chapters"]["04"]["url"],"CBSA chapter 4")+"</p>")
+        +example(over,"Open the over-access item and its treatment columns","MFN")+" · "+link(status["chapters"]["04"]["url"],"CBSA chapter 4")+"</p>"
+        '<p>Both items share the same six-digit group in Import Trail. See '
+        '<a href="https://coolcode.ca/importtrail/records/hs-040610/">Canadian importers of fresh cheese and curd</a>. '
+        'The list does not show which quota conditions applied to a shipment.</p>')
     pages=[("footwear-6401101100/","Which duty rates apply to footwear code 6401.10.11.00?","Follow the Canadian tariff path for a rubber riding boot and see how its statistical suffix inherits rates.",first),
            ("tariff-treatments/","Read Canadian tariff rates and quota conditions","Compare within-access and over-access MFN rates on two fresh cheese tariff items and inspect the official chapter.",second)]
     for route,title,desc,body in pages:

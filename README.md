@@ -18,6 +18,8 @@ Eight-digit items carry substantive rate columns. Ten-digit statistical suffixes
 
 ## Compare trade and tariff classifications
 
+Under **Worked examples**, open a tariff entry for wood pellets or live ornamental fish, then follow the adjacent Import Trail link to compare importers in that six-digit product group. The footwear and fresh cheese guides also link directly to their groups. These links work without a search and carry no form values. An importer listing cannot identify the exact Canadian tariff item or treatment used for an individual shipment.
+
 [Unroasted, non-decaffeinated coffee from Brazil in 2025](https://coolcode.ca/dutycheck/?code=090111&origin=Brazil&year=2025&classification=HS2022) shows the current edition alongside a historical trade selection. Only the product code, classification, year and origin are needed. A six-digit lookup with several Canadian tariff items waits for a choice. The comparison returns only the six digits and, for matching codes, the supplied year and origin to Import Trail when clicked. No visitor search text is included.
 
 ## Check a customs bill

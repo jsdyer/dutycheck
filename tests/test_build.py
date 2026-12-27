@@ -37,6 +37,20 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_importer_examples_link_to_the_matching_six_digit_product(self):
+        build(self.root)
+        dist = self.root / "dist"
+        home = (dist / "index.html").read_text()
+        for code in ("440131", "030119"):
+            item = code[:4] + "." + code[4:] + ".00"
+            chapter = json.loads((dist / "data/chapters" / f"{code[:2]}.json").read_text())
+            self.assertIn(item, {row["code"] for row in chapter})
+            self.assertIn(f'href="?code={code}00#lookup">Tariff item {item}</a>', home)
+            self.assertIn(f'href="https://coolcode.ca/importtrail/records/hs-{code}/"', home)
+        for guide, code in (("footwear-6401101100", "640110"), ("tariff-treatments", "040610")):
+            page = (dist / guide / "index.html").read_text()
+            self.assertIn(f'href="https://coolcode.ca/importtrail/records/hs-{code}/"', page)
+
     def test_shared_mark_on_search_and_all_published_guides(self):
         build(self.root)
         dist = self.root / "dist"
