@@ -35,3 +35,20 @@ class TariffTests(unittest.TestCase):
             self.assertEqual(len(json.loads((path/"data/search.json").read_text())),status["row_count"])
             self.assertIn("35%",(path/"footwear-6401101100/index.html").read_text())
             self.assertEqual(len(ElementTree.parse(path/"sitemap.xml").findall(".//{*}loc")),3)
+
+    def test_optional_empty_cad_and_unreviewed_columns(self):
+        from unittest.mock import patch
+        from collect import parse, COLUMNS
+        labels = ["TARIFF","DESC1","DESC2","DESC3","FOOTNOTE","UOM","SUB_CHAP","row_id",*COLUMNS]
+        def sample(columns, value=""):
+            header = {str(i): name for i,name in enumerate(columns)}
+            example = dict(TARIFF="0101.20.00", DESC1="Example", MFN="Free", CAD=value)
+            row = {k:example.get(name, "") for k,name in header.items()}
+            with patch("collect.values", return_value=[header,row]):
+                return parse(b"")
+        self.assertEqual(sample(labels), sample(labels+["CAD"]))
+        with self.assertRaisesRegex(ValueError, "empty CAD"):
+            sample(labels+["CAD"], "unexpected")
+        for cols in [labels+["new_field"], labels+["MFN"], [x for x in labels if x!="MFN"]]:
+            with self.assertRaisesRegex(ValueError, "workbook columns"):
+                sample(cols)

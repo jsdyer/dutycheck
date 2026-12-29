@@ -46,9 +46,12 @@ def values(payload):
 
 def parse(payload):
     source = iter(values(payload))
-    cols = {label: col for col, label in next(source).items()}
-    expected = {"TARIFF","DESC1","DESC2","DESC3","FOOTNOTE","UOM","SUB_CHAP","CAD","row_id",*COLUMNS}
-    if not expected <= set(cols) or set(cols) - expected - {"EFF_DATE_DESC","CHANGE_DESC","EFF_DATE_RATE","CHANGE_RATE"}:
+    header = next(source, {})
+    cols = {label: col for col, label in header.items()}
+    expected = {"TARIFF","DESC1","DESC2","DESC3","FOOTNOTE","UOM","SUB_CHAP","row_id",*COLUMNS}
+    # CBSA removed the unused CAD column from a revision of T2026-3.
+    optional = {"CAD","EFF_DATE_DESC","CHANGE_DESC","EFF_DATE_RATE","CHANGE_RATE"}
+    if len(header) != len(cols) or not expected <= set(cols) or set(cols) - expected - optional:
         raise ValueError("Unexpected workbook columns; review new treatment fields")
     chapters, treatments, rate_id = {}, [], {}
     seen = set()
@@ -60,7 +63,7 @@ def parse(payload):
         if not re.fullmatch(r"[0-9.]+", code) or not 4 <= len(digits) <= 10 or digits in seen:
             raise ValueError(f"Missing or duplicate tariff code: {code}")
         seen.add(digits)
-        if field("CAD"):
+        if "CAD" in cols and field("CAD"):
             raise ValueError("Previously empty CAD field has changed; inspect its meaning")
         description = "\n".join(filter(None, [field(k) for k in ("DESC1","DESC2","DESC3")]))
         if not description:
